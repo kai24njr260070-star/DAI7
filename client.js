@@ -314,6 +314,14 @@ function toast(msg) {
 }
 
 // ---------- network ----------
+// On static hosts (Cloudflare Pages) there is no /ws route, so use the Worker instead.
+const WORKER_WS = 'wss://dai7-shinsa-kyoku.kai-24njr260070.workers.dev/ws';
+function wsEndpoint() {
+  const qp = new URLSearchParams(location.search).get('ws');
+  if (qp) return qp;
+  if (/\.pages\.dev$/i.test(location.hostname)) return WORKER_WS;
+  return (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws';
+}
 let resumeTries = 0;
 let lastServerMsg = performance.now();
 function send(obj) {
@@ -325,7 +333,7 @@ function connect() {
   if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
   let sock;
   try {
-    sock = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+    sock = new WebSocket(wsEndpoint());
   } catch {
     setTimeout(connect, 1200);
     return;

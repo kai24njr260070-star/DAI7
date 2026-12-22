@@ -1,0 +1,13 @@
+# 静的配信に出さないファイル (Workers Assets 用)
+src/
+.git/
+.gitignore
+.assetsignore
+.wrangler/
+.freebuff/
+node_modules/
+wrangler.toml
+package.json
+package-lock.json
+README.md
+*.log

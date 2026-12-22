@@ -20,4 +20,10 @@ npx wrangler deploy   # Cloudflare へデプロイ
 
 - `src/worker.js` — Worker / Durable Object (GameHub)。部屋管理・通信・切断後の再接続 (resume) を担当。
 - `src/cases.js` — 7 日分の審査ケースデータ。
-- `public/` — クライアント (HTML / CSS / Canvas 描画の JS)。
+- `index.html` / `client.js` / `style.css` / `fonts/` — クライアント (リポジトリ直下)。
+
+## Cloudflare Pages
+
+このリポジトリは Pages にそのまま接続できます (ビルドコマンドなし、出力ディレクトリはルート)。
+Pages には `/ws` が無いので、Pages で開いた時は `client.js` の `WORKER_WS` (Worker の URL) に接続します。
+Worker を別アカウントで動かす時は `WORKER_WS` を書き換えるか、URL に `?ws=wss://.../ws` を付けてください。
