@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>第7審査局 〜七日間の審査〜</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud">
+      <div class="hud-group">
+        <span class="pill" id="hudDay">DAY -/7</span>
+        <span class="pill" id="hudCase">審査 -/-</span>
+        <span class="pill score" id="hudScore">正解 0</span>
+      </div>
+      <div class="hud-group">
+        <span id="hudChips" class="chips"></span>
+        <span class="pill room" id="hudRoom">タイトル</span>
+        <button id="btnHelp" class="hbtn">あそびかた</button>
+        <button id="btnLeave" class="hbtn">退出</button>
+      </div>
+    </header>
+    <div id="stage">
+      <canvas id="cv" width="480" height="300"></canvas>
+    </div>
+    <div id="voteBar" class="vote-bar"></div>
+    <div id="talkPanel" class="talk-panel"></div>
+  </div>
+
+  <!-- title screen: retro OS desktop, independent from the game -->
+  <div id="titleScreen">
+    <div id="deskIcons"></div>
+    <div id="deskWindows"></div>
+    <div id="startMenu"></div>
+    <div id="taskbar">
+      <button id="startBtn"><span class="flag"><i></i><i></i><i></i><i></i></span>スタート</button>
+      <div id="taskApps"></div>
+      <div id="tray"><span id="trayClock">--:--</span></div>
+    </div>
+  </div>
+  <canvas id="bootCv" width="480" height="300"></canvas>
+
+  <div class="overlay" id="creatorOv"></div>
+  <div class="overlay" id="movieOv"></div>
+  <div class="overlay" id="waitOv"></div>
+  <div class="overlay" id="tutOv"></div>
+  <div class="overlay" id="introOv"></div>
+  <div class="overlay" id="docOv"></div>
+  <div class="overlay" id="confirmOv"></div>
+  <div class="overlay" id="resultOv"></div>
+  <div class="overlay" id="endingOv"></div>
+  <div class="overlay" id="byeOv"></div>
+
+  <div id="toast"></div>
+  <script type="module" src="/client.js"></script>
+</body>
+</html>
